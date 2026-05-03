@@ -1,10 +1,12 @@
 "use client"
 
 import { useSession, signOut } from "@/src/utils/auth-client"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 
 export function AuthNav() {
     const { data: session } = useSession()
+    const router = useRouter()
 
     return (
         <nav>
@@ -24,7 +26,11 @@ export function AuthNav() {
                         )}
                         <li>
                             <button
-                                onClick={() => signOut()}
+                                onClick={async () => {
+                                    await signOut()
+                                    router.push("/signin")
+                                    router.refresh()
+                                }}
                                 className="text-sm text-red-600 hover:underline"
                             >
                                 Sign Out

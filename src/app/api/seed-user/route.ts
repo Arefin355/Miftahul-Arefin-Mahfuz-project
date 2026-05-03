@@ -9,12 +9,10 @@ export async function GET() {
     await connectMongoose()
     const db = mongoose.connection.db!
 
-    // Remove existing test users
     await db.collection("users").deleteMany({
         email: { $in: ["admin@test.com", "user@test.com"] },
     })
 
-    // Create admin user via better-auth
     await auth.api.signUpEmail({
         body: {
             email: "admin@test.com",
@@ -23,7 +21,6 @@ export async function GET() {
         },
     })
 
-    // Create regular user via better-auth
     await auth.api.signUpEmail({
         body: {
             email: "user@test.com",
@@ -32,7 +29,6 @@ export async function GET() {
         },
     })
 
-    // Promote admin@test.com to administrator role
     await db.collection("users").updateOne(
         { email: "admin@test.com" },
         { $set: { role: "administrator" } }
